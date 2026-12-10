@@ -1,0 +1,21 @@
+{
+  "name": "@myjournal/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de myJournal (Fastify + SQLite)",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "tsx": "^4.23.15"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8"
+  }
+}
