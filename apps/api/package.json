@@ -1,0 +1,26 @@
+{
+  "name": "@myjournal/api",
+  "version": "0.0.0",
+  "private": true,
+  "type": "module",
+  "description": "API de myJournal (Fastify + SQLite)",
+  "main": "dist/index.js",
+  "scripts": {
+    "dev": "tsx watch src/index.ts",
+    "build": "tsc -p tsconfig.build.json",
+    "start": "node dist/index.js",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "test:watch": "vitest"
+  },
+  "devDependencies": {
+    "@types/node": "^24.19.4",
+    "@vitest/coverage-v8": "^5.1.2",
+    "tsx": "^4.23.15",
+    "vitest": "^5.1.2"
+  },
+  "dependencies": {
+    "fastify": "^5.12.8"
+  }
+}
