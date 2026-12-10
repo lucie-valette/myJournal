@@ -1,3 +1,10 @@
+import { EmptyState } from '../components/EmptyState';
+
 export function CalendarPage() {
-  return <h2>Calendrier</h2>;
+  return (
+    <section>
+      <h1 className="page-title">Calendrier</h1>
+      <EmptyState title="Bientôt, tes humeurs du mois en un coup d'œil." />
+    </section>
+  );
 }

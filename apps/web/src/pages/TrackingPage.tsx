@@ -1,3 +1,10 @@
+import { EmptyState } from '../components/EmptyState';
+
 export function TrackingPage() {
-  return <h2>Suivi</h2>;
+  return (
+    <section>
+      <h1 className="page-title">Suivi</h1>
+      <EmptyState title="Ici pousseront les grilles de tes habitudes." mood="dodo" />
+    </section>
+  );
 }
