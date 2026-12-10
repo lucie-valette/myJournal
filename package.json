@@ -24,7 +24,9 @@
     "typecheck": "npm run typecheck --workspaces --if-present",
     "prepare": "husky",
     "build": "npm run build --workspaces --if-present",
-    "dev:api": "npm run dev -w @myjournal/api"
+    "dev:api": "npm run dev -w @myjournal/api",
+    "test": "npm run test --workspaces --if-present",
+    "test:coverage": "npm run test:coverage --workspaces --if-present"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
