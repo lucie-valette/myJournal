@@ -1,9 +1,11 @@
+import { join } from 'node:path';
 import { buildApp } from './app.js';
 import { loadConfig } from './config.js';
 
 const config = loadConfig();
 
 const app = await buildApp({
+  databasePath: join(config.dataDir, 'myjournal.db'),
   version: config.version,
   logger: { level: config.logLevel },
 });

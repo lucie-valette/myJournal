@@ -1,13 +1,33 @@
 import Fastify, { type FastifyServerOptions } from 'fastify';
+import { type Database, openDatabase, runMigrations } from './db/index.js';
 import { healthRoutes } from './routes/health.js';
 
+declare module 'fastify' {
+  interface FastifyInstance {
+    db: Database;
+  }
+}
+
 export interface BuildAppOptions {
+  /** Chemin du fichier SQLite, `:memory:` par défaut. */
+  databasePath?: string;
   version?: string;
   logger?: FastifyServerOptions['logger'];
 }
 
 export async function buildApp(options: BuildAppOptions = {}) {
   const app = Fastify({ logger: options.logger ?? false });
+
+  const db = openDatabase(options.databasePath ?? ':memory:');
+  const applied = runMigrations(db);
+  if (applied.length > 0) {
+    app.log.info({ migrations: applied }, 'Migrations appliquées');
+  }
+
+  app.decorate('db', db);
+  app.addHook('onClose', async () => {
+    db.close();
+  });
 
   await app.register(healthRoutes, { version: options.version ?? '0.0.0-dev' });
 
