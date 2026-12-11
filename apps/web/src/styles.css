@@ -425,6 +425,116 @@ select {
   color: var(--danger);
 }
 
+/* Humeurs du jour : des gommettes à coller */
+.moods {
+  margin: 0;
+  padding: 0;
+  border: none;
+  min-width: 0;
+}
+
+.moods .sheet__label {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espace-2);
+  padding: 0;
+  margin-bottom: var(--espace-3);
+}
+
+.moods__count {
+  font-family: var(--font-texte);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--encre-douce);
+}
+
+.moods__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(2.9rem, 1fr));
+  gap: var(--espace-2);
+}
+
+.moods__emoji {
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  font-size: 1.55rem;
+  line-height: 1;
+  background: var(--lait);
+  border: 2px solid transparent;
+  border-radius: 50%;
+  cursor: pointer;
+  transition:
+    transform 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.moods__emoji:hover:not(:disabled) {
+  transform: scale(1.12) rotate(-6deg);
+}
+
+.moods__emoji[aria-pressed='true'] {
+  background: var(--citron);
+  border-color: var(--encre);
+  box-shadow: var(--ombre-petite);
+  animation: gommette 0.35s ease;
+}
+
+.moods__emoji:disabled {
+  opacity: 0.35;
+  cursor: not-allowed;
+}
+
+@keyframes gommette {
+  0% {
+    transform: scale(0.8);
+  }
+  60% {
+    transform: scale(1.18) rotate(8deg);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+.moods__custom {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-2);
+  margin-top: var(--espace-3);
+  font-size: 0.9rem;
+  color: var(--encre-douce);
+}
+
+.moods__custom input {
+  width: 4.5rem;
+  padding: var(--espace-1) var(--espace-2);
+  text-align: center;
+  font-size: 1.2rem;
+  border: 2px solid var(--trait);
+  border-radius: var(--rayon-petit);
+  background: var(--papier);
+}
+
+.moods__custom input:focus-visible {
+  border-color: var(--bonbon);
+  outline: none;
+}
+
+.moods__custom .pill-button {
+  padding: var(--espace-1) var(--espace-3);
+  font-size: 0.85rem;
+}
+
+.pill-button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Bulle de Mochi */
 .bubble {
   display: grid;

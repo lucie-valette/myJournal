@@ -2,9 +2,11 @@ import { Navigate, useParams } from 'react-router';
 import { DayNavigator } from '../components/DayNavigator';
 import { EmptyState } from '../components/EmptyState';
 import { Mochi } from '../components/Mochi';
+import { MoodPicker } from '../components/MoodPicker';
 import { SaveIndicator } from '../components/SaveIndicator';
 import { useEntry } from '../hooks/useEntry';
 import { isIsoDate, todayIso } from '../lib/dates';
+import { mochiMood } from '../lib/moods';
 import { phraseOfTheDay } from '../lib/motivation';
 
 export function DayPage() {
@@ -32,6 +34,11 @@ function Day({ date }: { date: string }) {
             </EmptyState>
           ) : (
             <>
+              <MoodPicker
+                value={entry?.moods ?? []}
+                disabled={entry === null}
+                onChange={(moods) => update({ moods }, { immediate: true })}
+              />
               <label className="sheet__label" htmlFor="journal-text">
                 Mon journal
               </label>
@@ -51,7 +58,7 @@ function Day({ date }: { date: string }) {
 
         <aside className="day__aside">
           <div className="bubble">
-            <Mochi mood="content" size={72} />
+            <Mochi mood={mochiMood(entry?.moods ?? [])} size={72} />
             <p>{phraseOfTheDay(date)}</p>
           </div>
         </aside>
