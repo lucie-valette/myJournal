@@ -2,6 +2,7 @@ export interface AppConfig {
   host: string;
   port: number;
   dataDir: string;
+  webDir: string | undefined;
   version: string;
   logLevel: string;
 }
@@ -16,6 +17,7 @@ export function loadConfig(env: NodeJS.ProcessEnv = process.env): AppConfig {
     host: env.HOST ?? '0.0.0.0',
     port,
     dataDir: env.DATA_DIR ?? './data',
+    webDir: env.WEB_DIR,
     version: env.APP_VERSION ?? '0.0.0-dev',
     logLevel: env.LOG_LEVEL ?? 'info',
   };

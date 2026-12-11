@@ -1,0 +1,31 @@
+# Auto-hébergement de myJournal, gratuit et en local :
+#   docker compose up -d
+# puis ouvrir http://localhost:3000
+#
+# Pour construire l'image depuis les sources plutôt que de la télécharger :
+#   docker compose up -d --build
+
+services:
+  myjournal:
+    image: ghcr.io/lucie-valette/myjournal:${MYJOURNAL_VERSION:-latest}
+    build:
+      context: .
+      args:
+        APP_VERSION: ${MYJOURNAL_VERSION:-local}
+    container_name: myjournal
+    restart: unless-stopped
+    ports:
+      - '${MYJOURNAL_PORT:-3000}:3000'
+    environment:
+      LOG_LEVEL: ${LOG_LEVEL:-info}
+      TZ: ${TZ:-Europe/Paris}
+    volumes:
+      - myjournal-data:/data
+    read_only: true
+    tmpfs:
+      - /tmp
+    security_opt:
+      - no-new-privileges:true
+
+volumes:
+  myjournal-data:
