@@ -1,0 +1,47 @@
+# Configuration de git-cliff : changelog généré à partir des commits
+# conventionnels, regroupés en français.
+
+[changelog]
+header = """
+# Journal des modifications
+
+Toutes les évolutions notables de myJournal sont listées ici.\n
+"""
+body = """
+{% if version %}\
+## [{{ version | trim_start_matches(pat="v") }}] - {{ timestamp | date(format="%d/%m/%Y") }}
+{% else %}\
+## [Non publié]
+{% endif %}\
+{% for group, commits in commits | group_by(attribute="group") %}
+### {{ group | striptags | trim | upper_first }}
+{% for commit in commits %}
+- {% if commit.scope %}**{{ commit.scope }}** : {% endif %}{{ commit.message | upper_first }}\
+{% endfor %}
+{% endfor %}\n
+"""
+footer = ""
+trim = true
+
+[git]
+conventional_commits = true
+filter_unconventional = true
+split_commits = false
+protect_breaking_commits = true
+filter_commits = false
+tag_pattern = "v[0-9]+\\.[0-9]+\\.[0-9]+"
+sort_commits = "oldest"
+commit_parsers = [
+  { message = "^Fusion de la branche", skip = true },
+  { message = "^chore\\(release\\)", skip = true },
+  { message = "^chore\\(deps", group = "<!-- 8 -->🧹 Maintenance" },
+  { message = "^feat", group = "<!-- 0 -->✨ Nouveautés" },
+  { message = "^fix", group = "<!-- 1 -->🐛 Corrections" },
+  { message = "^perf", group = "<!-- 2 -->⚡ Performances" },
+  { message = "^style", group = "<!-- 3 -->🎨 Interface" },
+  { message = "^refactor", group = "<!-- 4 -->♻️ Refactorisation" },
+  { message = "^test", group = "<!-- 5 -->🧪 Tests" },
+  { message = "^(ci|build)", group = "<!-- 6 -->⚙️ CI/CD et build" },
+  { message = "^docs", group = "<!-- 7 -->📝 Documentation" },
+  { message = "^chore", group = "<!-- 8 -->🧹 Maintenance" },
+]
