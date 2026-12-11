@@ -56,18 +56,19 @@ RUN rm -rf /usr/local/lib/node_modules/npm /usr/local/lib/node_modules/corepack 
       /usr/local/bin/npm /usr/local/bin/npx /usr/local/bin/corepack /opt/yarn-* \
       /usr/local/bin/yarn /usr/local/bin/yarnpkg \
     && mkdir -p /data \
-    && chown node:node /data
+    && chown 1000:1000 /data
 
 COPY --from=prod-deps /app/node_modules ./node_modules
 COPY apps/api/package.json ./apps/api/package.json
 COPY --from=build /app/apps/api/dist ./apps/api/dist
 COPY --from=build /app/apps/web/dist ./public
 
-USER node
+# Utilisateur « node » de l'image officielle, désigné par son UID pour les orchestrateurs
+USER 1000:1000
 VOLUME ["/data"]
 EXPOSE 3000
 
 HEALTHCHECK --interval=30s --timeout=3s --start-period=10s --retries=3 \
-  CMD wget -qO- "http://127.0.0.1:${PORT}/api/health" > /dev/null || exit 1
+  CMD ["node", "-e", "fetch('http://127.0.0.1:' + process.env.PORT + '/api/health').then((r) => process.exit(r.ok ? 0 : 1), () => process.exit(1))"]
 
 CMD ["node", "--disable-warning=ExperimentalWarning", "apps/api/dist/index.js"]
