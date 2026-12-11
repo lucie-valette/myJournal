@@ -7,6 +7,7 @@ const config = loadConfig();
 const app = await buildApp({
   databasePath: join(config.dataDir, 'myjournal.db'),
   version: config.version,
+  webDir: config.webDir,
   logger: { level: config.logLevel },
 });
 

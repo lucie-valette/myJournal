@@ -1,0 +1,4 @@
+failure-threshold: warning
+ignored:
+  # --platform=$BUILDPLATFORM est volontaire pour accélérer le build multi-arch.
+  - DL3029

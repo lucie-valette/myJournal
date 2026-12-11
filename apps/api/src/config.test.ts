@@ -7,6 +7,7 @@ describe('loadConfig', () => {
       host: '0.0.0.0',
       port: 3000,
       dataDir: './data',
+      webDir: undefined,
       version: '0.0.0-dev',
       logLevel: 'info',
     });
