@@ -1,6 +1,6 @@
 {
   "name": "myjournal",
-  "version": "0.0.0",
+  "version": "0.1.0",
   "private": true,
   "type": "module",
   "description": "Mon petit journal intime et motivation : humeurs, notes et habitudes du quotidien.",
@@ -28,7 +28,7 @@
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "dev:web": "npm run dev -w @myjournal/web",
-    "changelog": "git-cliff -o CHANGELOG.md"
+    "changelog": "git-cliff -o CHANGELOG.md && prettier --write CHANGELOG.md"
   },
   "devDependencies": {
     "@commitlint/cli": "^21.3.0",
