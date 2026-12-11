@@ -229,6 +229,234 @@ select {
   color: var(--encre-douce);
 }
 
+/* ---------- Boutons ---------- */
+
+.round-button,
+.pill-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border: var(--contour);
+  background: var(--papier);
+  color: var(--encre);
+  font-weight: 800;
+  text-decoration: none;
+  cursor: pointer;
+  box-shadow: var(--ombre-petite);
+  transition:
+    transform 0.12s ease,
+    box-shadow 0.12s ease;
+}
+
+.round-button {
+  width: 2.75rem;
+  height: 2.75rem;
+  flex-shrink: 0;
+  border-radius: 50%;
+  font-family: var(--font-titre);
+  font-size: 1.6rem;
+  line-height: 1;
+}
+
+.pill-button {
+  gap: var(--espace-2);
+  padding: var(--espace-2) var(--espace-4);
+  border-radius: var(--rayon-bouton);
+}
+
+.pill-button--primary {
+  background: var(--bonbon);
+  color: var(--papier);
+}
+
+.round-button:hover,
+.pill-button:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 3px 3px 0 var(--encre);
+}
+
+.round-button:active,
+.pill-button:active {
+  transform: translate(2px, 2px);
+  box-shadow: none;
+}
+
+.badge {
+  display: inline-block;
+  margin-left: var(--espace-2);
+  padding: 0 var(--espace-2);
+  border-radius: var(--rayon-bouton);
+  background: var(--citron);
+  font-size: 0.8rem;
+  font-weight: 800;
+  vertical-align: 2px;
+}
+
+/* ---------- Page du jour ---------- */
+
+.day-nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-4);
+  margin-bottom: var(--espace-6);
+}
+
+.day-nav__title {
+  min-width: 0;
+}
+
+.day-nav__title h1 {
+  font-size: clamp(2rem, 5vw, 2.8rem);
+  font-weight: 800;
+}
+
+.day-nav__title h1::first-letter {
+  text-transform: uppercase;
+}
+
+.day-nav__year {
+  margin: 0;
+  color: var(--encre-douce);
+  font-weight: 700;
+}
+
+.day-nav .pill-button {
+  margin-left: auto;
+}
+
+.day__layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 300px;
+  gap: var(--espace-6);
+  align-items: start;
+}
+
+.day__aside {
+  display: grid;
+  gap: var(--espace-5);
+}
+
+/* La feuille du journal, scotchée sur la page */
+.sheet {
+  position: relative;
+  display: grid;
+  gap: var(--espace-4);
+  padding: var(--espace-6) var(--espace-5) var(--espace-4);
+  background: var(--papier);
+  border: var(--contour);
+  border-radius: var(--rayon-feuille);
+  box-shadow: var(--ombre);
+}
+
+.sheet::before {
+  content: '';
+  position: absolute;
+  top: -14px;
+  left: 50%;
+  width: 110px;
+  height: 28px;
+  transform: translateX(-50%) rotate(-3deg);
+  background: repeating-linear-gradient(
+    45deg,
+    rgb(255 111 163 / 0.45) 0 8px,
+    rgb(255 214 229 / 0.6) 8px 16px
+  );
+  border-radius: 4px;
+}
+
+.sheet__label {
+  font-family: var(--font-titre);
+  font-size: 1.3rem;
+  font-weight: 700;
+}
+
+.sheet__text {
+  width: 100%;
+  min-height: 16rem;
+  padding: 0 var(--espace-2) 0 var(--espace-5);
+  border: none;
+  resize: vertical;
+  font-size: 1.05rem;
+  line-height: 2rem;
+  background:
+    linear-gradient(
+      to right,
+      transparent 1.1rem,
+      var(--bonbon-clair) 1.1rem 1.25rem,
+      transparent 1.25rem
+    ),
+    repeating-linear-gradient(
+      to bottom,
+      transparent 0 calc(2rem - 1px),
+      var(--trait) calc(2rem - 1px) 2rem
+    );
+  background-attachment: local;
+}
+
+.sheet__text:focus-visible {
+  outline: none;
+}
+
+.sheet:focus-within {
+  box-shadow: 4px 4px 0 var(--bonbon);
+}
+
+.sheet__text::placeholder {
+  color: var(--encre-douce);
+  opacity: 0.7;
+}
+
+.save-indicator {
+  min-height: 1.5em;
+  margin: 0;
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-align: right;
+  color: var(--encre-douce);
+}
+
+.save-indicator--saved::before {
+  content: '✓ ';
+  color: #2f9e7a;
+}
+
+.save-indicator--error {
+  color: var(--danger);
+}
+
+/* Bulle de Mochi */
+.bubble {
+  display: grid;
+  justify-items: center;
+  gap: var(--espace-3);
+  text-align: center;
+}
+
+.bubble p {
+  position: relative;
+  order: -1;
+  margin: 0;
+  padding: var(--espace-4);
+  background: var(--papier);
+  border: var(--contour);
+  border-radius: 22px;
+  font-weight: 700;
+}
+
+.bubble p::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  width: 16px;
+  height: 16px;
+  background: var(--papier);
+  border-right: var(--contour);
+  border-bottom: var(--contour);
+  transform: translateX(-50%) rotate(45deg);
+}
+
 /* ---------- Mobile : navigation en bas de l'écran ---------- */
 
 @media (max-width: 720px) {
@@ -238,6 +466,27 @@ select {
 
   .page-title {
     font-size: 2rem;
+  }
+
+  .day__layout {
+    grid-template-columns: 1fr;
+  }
+
+  .day-nav {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: var(--espace-3);
+    text-align: center;
+  }
+
+  .day-nav__title h1 {
+    font-size: 1.7rem;
+  }
+
+  .day-nav .pill-button {
+    grid-column: 1 / -1;
+    justify-self: center;
+    margin-left: 0;
   }
 
   .nav {
