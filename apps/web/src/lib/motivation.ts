@@ -21,3 +21,18 @@ export function phraseOfTheDay(iso: string): string {
   }
   return phrases[hash % phrases.length] ?? phrases[0]!;
 }
+
+/** Le message de Mochi selon l'avancée des cases du jour. */
+export function progressMessage(iso: string, done: number, total: number): string {
+  if (total === 0 || done === 0) {
+    return phraseOfTheDay(iso);
+  }
+  if (done >= total) {
+    return 'Toutes tes cases sont cochées, bravo ! Mochi est fier de toi 🎉';
+  }
+  const left = total - done;
+  if (done * 2 >= total) {
+    return `Plus que ${left} case${left > 1 ? 's' : ''}, tu y es presque !`;
+  }
+  return `${done} case${done > 1 ? 's' : ''} cochée${done > 1 ? 's' : ''}, c’est un bon début !`;
+}
