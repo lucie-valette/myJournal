@@ -10,6 +10,35 @@ export interface EntryChanges {
   moods?: string[];
 }
 
+export interface Habit {
+  id: number;
+  sectionId: number;
+  label: string;
+  position: number;
+}
+
+export interface Section {
+  id: number;
+  name: string;
+  color: string;
+  emoji: string;
+  position: number;
+  habits: Habit[];
+}
+
+export interface SectionInput {
+  name: string;
+  color: string;
+  emoji?: string;
+}
+
+export interface Check {
+  date: string;
+  habitId: number;
+}
+
+export type Direction = 'up' | 'down';
+
 export class ApiError extends Error {
   constructor(
     readonly status: number,
@@ -47,4 +76,45 @@ export const api = {
 
   saveEntry: (date: string, changes: EntryChanges) =>
     request<Entry>(`/api/entries/${date}`, { method: 'PUT', body: JSON.stringify(changes) }),
+
+  listSections: () => request<Section[]>('/api/sections'),
+
+  createSection: (input: SectionInput) =>
+    request<Section>('/api/sections', { method: 'POST', body: JSON.stringify(input) }),
+
+  updateSection: (id: number, changes: Partial<SectionInput>) =>
+    request<Section>(`/api/sections/${id}`, { method: 'PATCH', body: JSON.stringify(changes) }),
+
+  deleteSection: (id: number) => request<void>(`/api/sections/${id}`, { method: 'DELETE' }),
+
+  moveSection: (id: number, direction: Direction) =>
+    request<Section[]>(`/api/sections/${id}/move`, {
+      method: 'POST',
+      body: JSON.stringify({ direction }),
+    }),
+
+  createHabit: (sectionId: number, label: string) =>
+    request<Habit>(`/api/sections/${sectionId}/habits`, {
+      method: 'POST',
+      body: JSON.stringify({ label }),
+    }),
+
+  updateHabit: (id: number, label: string) =>
+    request<Habit>(`/api/habits/${id}`, { method: 'PATCH', body: JSON.stringify({ label }) }),
+
+  deleteHabit: (id: number) => request<void>(`/api/habits/${id}`, { method: 'DELETE' }),
+
+  moveHabit: (id: number, direction: Direction) =>
+    request<Section>(`/api/habits/${id}/move`, {
+      method: 'POST',
+      body: JSON.stringify({ direction }),
+    }),
+
+  listChecks: (from: string, to: string) => request<Check[]>(`/api/checks?from=${from}&to=${to}`),
+
+  setCheck: (date: string, habitId: number, checked: boolean) =>
+    request<Check & { checked: boolean }>(`/api/checks/${date}/${habitId}`, {
+      method: 'PUT',
+      body: JSON.stringify({ checked }),
+    }),
 };
