@@ -22,6 +22,13 @@ export default defineConfig({
       include: ['src/**/*.{ts,tsx}'],
       exclude: ['src/**/*.test.{ts,tsx}', 'src/test/**', 'src/main.tsx'],
       reporter: ['text', 'html', 'lcov', 'json-summary'],
+      // Les pages sont couvertes par les tests de bout en bout : seuils plus bas ici.
+      thresholds: {
+        lines: 35,
+        statements: 35,
+        functions: 25,
+        branches: 25,
+      },
     },
   },
 });

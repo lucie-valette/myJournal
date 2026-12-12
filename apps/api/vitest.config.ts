@@ -9,6 +9,13 @@ export default defineConfig({
       include: ['src/**/*.ts'],
       exclude: ['src/**/*.test.ts', 'src/index.ts'],
       reporter: ['text', 'html', 'lcov', 'json-summary'],
+      // La CI échoue si la couverture de l'API descend sous ces seuils.
+      thresholds: {
+        lines: 90,
+        statements: 90,
+        functions: 90,
+        branches: 80,
+      },
     },
   },
 });
