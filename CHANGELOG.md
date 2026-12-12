@@ -63,5 +63,3 @@ Toutes les évolutions notables de myJournal sont listées ici.
 - Initialisation du monorepo myJournal
 - Configuration commune TypeScript, ESLint et Prettier
 - Hooks git avec husky, lint-staged et commitlint
-
-
