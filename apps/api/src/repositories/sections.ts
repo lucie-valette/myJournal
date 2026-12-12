@@ -33,6 +33,15 @@ interface HabitRow {
   position: number;
 }
 
+const toSection = (row: SectionRow, habits: Habit[]): Section => ({
+  id: row.id,
+  name: row.name,
+  color: row.color,
+  emoji: row.emoji,
+  position: row.position,
+  habits,
+});
+
 const toHabit = (row: HabitRow): Habit => ({
   id: row.id,
   sectionId: row.section_id,
@@ -73,7 +82,7 @@ export function createSectionsRepository(db: Database) {
     const row = statements.section.get(id) as SectionRow | undefined;
     if (!row) throw new NotFoundError(`Section ${id} introuvable`);
     const habits = (statements.habitsOf.all(id) as unknown as HabitRow[]).map(toHabit);
-    return { ...row, habits };
+    return toSection(row, habits);
   };
 
   const findHabit = (id: number): Habit => {
@@ -108,10 +117,12 @@ export function createSectionsRepository(db: Database) {
   return {
     list(): Section[] {
       const habits = (statements.allHabits.all() as unknown as HabitRow[]).map(toHabit);
-      return (statements.allSections.all() as unknown as SectionRow[]).map((section) => ({
-        ...section,
-        habits: habits.filter((habit) => habit.sectionId === section.id),
-      }));
+      return (statements.allSections.all() as unknown as SectionRow[]).map((section) =>
+        toSection(
+          section,
+          habits.filter((habit) => habit.sectionId === section.id),
+        ),
+      );
     },
 
     getSection: findSection,
