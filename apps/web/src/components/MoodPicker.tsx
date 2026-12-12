@@ -65,7 +65,7 @@ export function MoodPicker({ value, onChange, max = 5, disabled = false }: MoodP
           id="custom-mood"
           value={custom}
           maxLength={8}
-          placeholder="ex. 🌸"
+          placeholder="🌸"
           disabled={isFull}
           onChange={(event) => setCustom(event.target.value)}
         />

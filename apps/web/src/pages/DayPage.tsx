@@ -1,13 +1,15 @@
 import { Navigate, useParams } from 'react-router';
+import { DayChecklist } from '../components/DayChecklist';
 import { DayNavigator } from '../components/DayNavigator';
 import { EmptyState } from '../components/EmptyState';
 import { Mochi } from '../components/Mochi';
 import { MoodPicker } from '../components/MoodPicker';
 import { SaveIndicator } from '../components/SaveIndicator';
+import { useDayChecks } from '../hooks/useDayChecks';
 import { useEntry } from '../hooks/useEntry';
 import { isIsoDate, todayIso } from '../lib/dates';
 import { mochiMood } from '../lib/moods';
-import { phraseOfTheDay } from '../lib/motivation';
+import { progressMessage } from '../lib/motivation';
 
 export function DayPage() {
   const { date } = useParams();
@@ -21,6 +23,8 @@ export function DayPage() {
 
 function Day({ date }: { date: string }) {
   const { entry, loadError, status, update, flush } = useEntry(date);
+  const checks = useDayChecks(date);
+  const allDone = checks.total > 0 && checks.done >= checks.total;
 
   return (
     <div className="day">
@@ -58,9 +62,42 @@ function Day({ date }: { date: string }) {
 
         <aside className="day__aside">
           <div className="bubble">
-            <Mochi mood={mochiMood(entry?.moods ?? [])} size={72} />
-            <p>{phraseOfTheDay(date)}</p>
+            <Mochi
+              mood={allDone ? 'ravi' : mochiMood(entry?.moods ?? [])}
+              size={72}
+              className={allDone ? 'mochi--fete' : undefined}
+            />
+            <p aria-live="polite">{progressMessage(date, checks.done, checks.total)}</p>
           </div>
+
+          {checks.total > 0 && (
+            <div
+              className="progress"
+              role="progressbar"
+              aria-label="Cases cochées aujourd’hui"
+              aria-valuemin={0}
+              aria-valuemax={checks.total}
+              aria-valuenow={checks.done}
+            >
+              <span
+                data-empty={checks.done === 0}
+                style={{ width: `${(checks.done / checks.total) * 100}%` }}
+              />
+            </div>
+          )}
+
+          {checks.error && (
+            <p className="alert" role="alert">
+              {checks.error}
+            </p>
+          )}
+          {checks.sections && (
+            <DayChecklist
+              sections={checks.sections}
+              checked={checks.checked}
+              onToggle={(habitId) => void checks.toggle(habitId)}
+            />
+          )}
         </aside>
       </div>
     </div>
