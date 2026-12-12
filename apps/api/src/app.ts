@@ -1,8 +1,10 @@
 import Fastify, { type FastifyServerOptions } from 'fastify';
 import { type Database, openDatabase, runMigrations } from './db/index.js';
 import { errorHandler } from './lib/validation.js';
+import { checksRoutes } from './routes/checks.js';
 import { entriesRoutes } from './routes/entries.js';
 import { healthRoutes } from './routes/health.js';
+import { sectionsRoutes } from './routes/sections.js';
 import { webRoutes } from './routes/web.js';
 
 declare module 'fastify' {
@@ -38,6 +40,8 @@ export async function buildApp(options: BuildAppOptions = {}) {
 
   await app.register(healthRoutes, { version: options.version ?? '0.0.0-dev' });
   await app.register(entriesRoutes);
+  await app.register(sectionsRoutes);
+  await app.register(checksRoutes);
 
   if (options.webDir) {
     await app.register(webRoutes, { root: options.webDir });
