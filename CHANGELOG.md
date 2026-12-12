@@ -2,6 +2,28 @@
 
 Toutes les évolutions notables de myJournal sont listées ici.
 
+## [0.2.0] - 12/12/2026
+
+### ✨ Nouveautés
+
+- **api** : Sections colorées, cases à cocher et coches du jour
+- **web** : Gestion des sections et des cases avec choix de couleur
+- **web** : Cases du jour par section, progression et encouragements de Mochi
+- **web** : Calendrier mensuel des humeurs et des cases cochées
+
+### 🐛 Corrections
+
+- **api** : Ne plus exposer la date de création des sections
+
+### 🧪 Tests
+
+- **api** : Tests des sections, des cases et des coches
+- **web** : Vitest et Testing Library, tests des utilitaires, composants et hooks
+
+### ⚙️ CI/CD et build
+
+- Seuils de couverture pour l'API et le front
+
 ## [0.1.0] - 11/12/2026
 
 ### ✨ Nouveautés
@@ -12,6 +34,10 @@ Toutes les évolutions notables de myJournal sont listées ici.
 - **api** : Routes des entrées du journal (texte et humeurs)
 - **web** : Page du jour avec navigation et sauvegarde automatique
 - **web** : Sélecteur d'emojis d'humeur et Mochi qui réagit
+
+### 🐛 Corrections
+
+- **docker** : Dockerfile conforme à hadolint et rapport Trivy envoyé seulement s'il existe
 
 ### 🎨 Interface
 
@@ -37,3 +63,5 @@ Toutes les évolutions notables de myJournal sont listées ici.
 - Initialisation du monorepo myJournal
 - Configuration commune TypeScript, ESLint et Prettier
 - Hooks git avec husky, lint-staged et commitlint
+
+
