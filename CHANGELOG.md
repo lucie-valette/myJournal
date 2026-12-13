@@ -10,10 +10,15 @@ Toutes les évolutions notables de myJournal sont listées ici.
 - **web** : Grilles de suivi des cases façon contributions GitHub
 - **web** : Séries en cours, records et régularité de chaque case
 
+### 🐛 Corrections
+
+- **web** : Ne plus perdre le texte tapé pendant l'enregistrement des humeurs
+
 ### 🧪 Tests
 
 - **web** : Tests du découpage des grilles et des niveaux d'intensité
 - **e2e** : Parcours de bout en bout avec Playwright (ordinateur et mobile)
+- **e2e** : Un jour différent à chaque tentative pour des relances indépendantes
 
 ### ⚙️ CI/CD et build
 
