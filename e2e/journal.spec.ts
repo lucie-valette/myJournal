@@ -10,8 +10,10 @@ test.describe('page du jour', () => {
   });
 
   test('enregistre les humeurs et le texte de la journée', async ({ page }, testInfo) => {
-    // Un jour différent par projet pour que les tests restent indépendants.
-    const day = testInfo.project.name === 'mobile' ? '2026-01-15' : '2026-01-14';
+    // Un jour différent par projet et par tentative : les tests restent indépendants,
+    // même quand la CI relance un test sur la même base.
+    const offset = (testInfo.project.name === 'mobile' ? 1 : 0) + testInfo.retry * 2;
+    const day = `2026-01-${String(14 + offset).padStart(2, '0')}`;
     await page.goto(`/jour/${day}`);
 
     await page.getByRole('button', { name: 'Ajouter 🥰' }).click();

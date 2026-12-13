@@ -1,7 +1,8 @@
 import { expect, test } from '@playwright/test';
 
 test('affiche les humeurs dans le calendrier et ouvre la journée', async ({ page }, testInfo) => {
-  const day = testInfo.project.name === 'mobile' ? '2026-02-11' : '2026-02-10';
+  const offset = (testInfo.project.name === 'mobile' ? 1 : 0) + testInfo.retry * 2;
+  const day = `2026-02-${String(10 + offset).padStart(2, '0')}`;
   await page.goto(`/jour/${day}`);
   await page.getByRole('button', { name: 'Ajouter 🤩' }).click();
   await expect(page.getByRole('status')).toHaveText('Enregistré');
