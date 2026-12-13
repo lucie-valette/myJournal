@@ -2,6 +2,32 @@
 
 Toutes les évolutions notables de myJournal sont listées ici.
 
+## [1.0.0] - 13/12/2026
+
+### ✨ Nouveautés
+
+- **api** : Statistiques des cases avec séries en cours et records
+- **web** : Grilles de suivi des cases façon contributions GitHub
+- **web** : Séries en cours, records et régularité de chaque case
+
+### 🧪 Tests
+
+- **web** : Tests du découpage des grilles et des niveaux d'intensité
+- **e2e** : Parcours de bout en bout avec Playwright (ordinateur et mobile)
+
+### ⚙️ CI/CD et build
+
+- Tests de bout en bout sur l'image Docker construite
+- Analyse de sécurité CodeQL sur main, les pull requests et chaque semaine
+
+### 📝 Documentation
+
+- README complet (installation, développement, pipeline CI/CD, captures)
+
+### 🧹 Maintenance
+
+- Le changelog généré par git-cliff n'est plus reformaté par Prettier
+
 ## [0.2.0] - 12/12/2026
 
 ### ✨ Nouveautés
@@ -23,6 +49,10 @@ Toutes les évolutions notables de myJournal sont listées ici.
 ### ⚙️ CI/CD et build
 
 - Seuils de couverture pour l'API et le front
+
+### 🧹 Maintenance
+
+- Formatage Prettier du changelog de la version 0.2.0
 
 ## [0.1.0] - 11/12/2026
 
@@ -63,3 +93,5 @@ Toutes les évolutions notables de myJournal sont listées ici.
 - Initialisation du monorepo myJournal
 - Configuration commune TypeScript, ESLint et Prettier
 - Hooks git avec husky, lint-staged et commitlint
+
+

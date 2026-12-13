@@ -1,6 +1,6 @@
 {
   "name": "myjournal",
-  "version": "0.2.0",
+  "version": "1.0.0",
   "private": true,
   "type": "module",
   "description": "Mon petit journal intime et motivation : humeurs, notes et habitudes du quotidien.",
