@@ -28,7 +28,7 @@
     "test": "npm run test --workspaces --if-present",
     "test:coverage": "npm run test:coverage --workspaces --if-present",
     "dev:web": "npm run dev -w @myjournal/web",
-    "changelog": "git-cliff -o CHANGELOG.md && prettier --write CHANGELOG.md",
+    "changelog": "git-cliff -o CHANGELOG.md",
     "test:e2e": "playwright test"
   },
   "devDependencies": {
