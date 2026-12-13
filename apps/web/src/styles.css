@@ -1174,6 +1174,154 @@ select {
   background: var(--dot);
 }
 
+/* ---------- Suivi des cases ---------- */
+
+.tracking__controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-3);
+  margin-bottom: var(--espace-5);
+}
+
+.segmented {
+  display: inline-flex;
+  padding: 3px;
+  background: var(--papier);
+  border: var(--contour);
+  border-radius: var(--rayon-bouton);
+}
+
+.segmented__option {
+  padding: var(--espace-1) var(--espace-4);
+  border: none;
+  border-radius: var(--rayon-bouton);
+  background: transparent;
+  color: var(--encre-douce);
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.segmented__option:hover {
+  color: var(--encre);
+}
+
+.segmented__option[aria-checked='true'] {
+  background: var(--encre);
+  color: var(--papier);
+}
+
+.tracking__list {
+  display: grid;
+  gap: var(--espace-5);
+}
+
+.tracking-card {
+  padding: 0 0 var(--espace-3);
+  background: var(--papier);
+  border: var(--contour);
+  border-radius: 22px;
+  box-shadow: 4px 4px 0 var(--section);
+  overflow: hidden;
+}
+
+.tracking-card__header {
+  display: flex;
+  align-items: center;
+  gap: var(--espace-3);
+  padding: var(--espace-3) var(--espace-4);
+  background: var(--section);
+  border-bottom: var(--contour);
+}
+
+.tracking-card__header h2 {
+  font-size: 1.35rem;
+}
+
+.tracking-habit {
+  display: grid;
+  gap: var(--espace-2);
+  padding: var(--espace-3) var(--espace-4) 0;
+}
+
+.tracking-habit + .tracking-habit {
+  border-top: 2px dashed var(--trait);
+  margin-top: var(--espace-2);
+}
+
+.tracking-habit__label {
+  margin: 0;
+  font-family: var(--font-texte);
+  font-size: 1rem;
+  font-weight: 800;
+}
+
+.heatmap {
+  overflow-x: auto;
+  padding-bottom: var(--espace-2);
+  scrollbar-width: thin;
+}
+
+.heatmap__grid {
+  display: grid;
+  grid-template-rows: 1.2rem repeat(7, var(--cellule));
+  gap: 3px;
+  width: max-content;
+  cursor: pointer;
+}
+
+.heatmap__month {
+  grid-row: 1;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--encre-douce);
+  white-space: nowrap;
+}
+
+.heatmap__weekday {
+  font-size: 0.7rem;
+  font-weight: 700;
+  line-height: var(--cellule);
+  color: var(--encre-douce);
+}
+
+.heatmap__cell {
+  display: inline-block;
+  width: var(--cellule, 15px);
+  height: var(--cellule, 15px);
+  border-radius: calc(var(--cellule, 15px) / 4);
+  background: var(--lait);
+  box-shadow: inset 0 0 0 1px var(--trait);
+}
+
+.heatmap__cell[data-filled='true'] {
+  box-shadow: inset 0 0 0 1.5px rgb(61 44 92 / 0.55);
+}
+
+.heatmap__cell:hover {
+  outline: 2px solid var(--encre);
+  outline-offset: 1px;
+}
+
+.tracking__legend {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--espace-1) var(--espace-2);
+  margin-top: var(--espace-4);
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--encre-douce);
+}
+
+.tracking__legend .heatmap__cell:hover {
+  outline: none;
+}
+
+.tracking__hint {
+  margin-left: auto;
+  font-weight: 600;
+}
+
 /* ---------- Mobile : navigation en bas de l'écran ---------- */
 
 @media (max-width: 720px) {
