@@ -31,6 +31,7 @@ export function TrackingPage() {
   const from = periodStart(to, period);
   const key = `${from}:${to}`;
   const weeks = useMemo(() => buildWeeks(from, to), [from, to]);
+  const days = weeks.flat().filter(Boolean).length;
 
   const [data, setData] = useState<TrackingData | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -122,6 +123,7 @@ export function TrackingPage() {
                   return (
                     <div key={habit.id} className="tracking-habit">
                       <h3 className="tracking-habit__label">{habit.label}</h3>
+                      <HabitSummary stats={stats} days={days} />
                       <Heatmap
                         weeks={weeks}
                         cellSize={cellSizeFor(period)}
@@ -143,6 +145,47 @@ export function TrackingPage() {
       {ready && sections.length > 0 && <Legend view={view} />}
     </section>
   );
+}
+
+function HabitSummary({ stats, days }: { stats: HabitStats | undefined; days: number }) {
+  const total = stats?.total ?? 0;
+  const rate = days > 0 ? Math.round((total / days) * 100) : 0;
+  const current = stats?.current ?? 0;
+  const best = stats?.best ?? 0;
+
+  return (
+    <dl className="habit-stats">
+      <div
+        className={current > 0 ? 'habit-stats__item habit-stats__item--hot' : 'habit-stats__item'}
+      >
+        <dt>
+          <span aria-hidden="true">🔥</span> Série en cours
+        </dt>
+        <dd>{plural(current, 'jour')}</dd>
+      </div>
+      <div className="habit-stats__item">
+        <dt>
+          <span aria-hidden="true">🏆</span> Record
+        </dt>
+        <dd>{plural(best, 'jour')}</dd>
+      </div>
+      <div className="habit-stats__item">
+        <dt>
+          <span aria-hidden="true">🌱</span> Régularité
+        </dt>
+        <dd>
+          {rate} %{' '}
+          <small>
+            ({total}/{days})
+          </small>
+        </dd>
+      </div>
+    </dl>
+  );
+}
+
+function plural(count: number, word: string): string {
+  return `${count} ${word}${count > 1 ? 's' : ''}`;
 }
 
 function SectionHeatmap({

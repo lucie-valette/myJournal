@@ -1250,9 +1250,48 @@ select {
 
 .tracking-habit__label {
   margin: 0;
+  grid-column: 1 / -1;
   font-family: var(--font-texte);
   font-size: 1rem;
   font-weight: 800;
+}
+
+.habit-stats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--espace-2);
+  margin: 0;
+}
+
+.habit-stats__item {
+  display: flex;
+  align-items: baseline;
+  gap: var(--espace-2);
+  padding: 0.15rem var(--espace-3);
+  background: var(--lait);
+  border: 2px solid var(--trait);
+  border-radius: var(--rayon-bouton);
+  font-size: 0.85rem;
+}
+
+.habit-stats__item--hot {
+  background: color-mix(in srgb, var(--section) 35%, white);
+  border-color: var(--encre);
+}
+
+.habit-stats dt {
+  color: var(--encre-douce);
+  font-weight: 700;
+}
+
+.habit-stats dd {
+  margin: 0;
+  font-weight: 800;
+}
+
+.habit-stats small {
+  font-weight: 600;
+  color: var(--encre-douce);
 }
 
 .heatmap {
