@@ -5,6 +5,7 @@ import { checksRoutes } from './routes/checks.js';
 import { entriesRoutes } from './routes/entries.js';
 import { healthRoutes } from './routes/health.js';
 import { sectionsRoutes } from './routes/sections.js';
+import { statsRoutes } from './routes/stats.js';
 import { webRoutes } from './routes/web.js';
 
 declare module 'fastify' {
@@ -42,6 +43,7 @@ export async function buildApp(options: BuildAppOptions = {}) {
   await app.register(entriesRoutes);
   await app.register(sectionsRoutes);
   await app.register(checksRoutes);
+  await app.register(statsRoutes);
 
   if (options.webDir) {
     await app.register(webRoutes, { root: options.webDir });

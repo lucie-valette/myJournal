@@ -37,6 +37,15 @@ export interface Check {
   habitId: number;
 }
 
+export interface HabitStats {
+  habitId: number;
+  sectionId: number;
+  dates: string[];
+  total: number;
+  current: number;
+  best: number;
+}
+
 export type Direction = 'up' | 'down';
 
 export class ApiError extends Error {
@@ -111,6 +120,9 @@ export const api = {
     }),
 
   listChecks: (from: string, to: string) => request<Check[]>(`/api/checks?from=${from}&to=${to}`),
+
+  habitStats: (from: string, to: string) =>
+    request<HabitStats[]>(`/api/stats/habits?from=${from}&to=${to}`),
 
   setCheck: (date: string, habitId: number, checked: boolean) =>
     request<Check & { checked: boolean }>(`/api/checks/${date}/${habitId}`, {
