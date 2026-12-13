@@ -17,21 +17,35 @@ export function useEntry(date: string) {
   const pending = useRef<EntryChanges>({});
   const timer = useRef<number | undefined>(undefined);
 
-  const flush = useCallback(async () => {
-    window.clearTimeout(timer.current);
-    const changes = pending.current;
-    if (Object.keys(changes).length === 0) {
-      return;
-    }
-    pending.current = {};
-    setStatus('saving');
-    try {
-      await api.saveEntry(date, changes);
-      setStatus('saved');
-    } catch {
-      setStatus('error');
-    }
-  }, [date]);
+  const flush = useCallback(
+    async (options: { keepalive?: boolean } = {}) => {
+      window.clearTimeout(timer.current);
+      const changes = pending.current;
+      if (Object.keys(changes).length === 0) {
+        return;
+      }
+      pending.current = {};
+      setStatus('saving');
+      try {
+        await api.saveEntry(date, changes, options);
+        // D'autres modifications ont pu arriver pendant l'envoi : on n'annonce
+        // « Enregistré » que lorsque plus rien n'attend.
+        setStatus(Object.keys(pending.current).length > 0 ? 'saving' : 'saved');
+      } catch {
+        // On garde les modifications pour le prochain envoi, sans écraser les plus récentes.
+        pending.current = { ...changes, ...pending.current };
+        setStatus('error');
+      }
+    },
+    [date],
+  );
+
+  // Fermeture ou rechargement de l'onglet : on envoie ce qui reste sans attendre.
+  useEffect(() => {
+    const onPageHide = () => void flush({ keepalive: true });
+    window.addEventListener('pagehide', onPageHide);
+    return () => window.removeEventListener('pagehide', onPageHide);
+  }, [flush]);
 
   useEffect(() => {
     let cancelled = false;
@@ -45,7 +59,7 @@ export function useEntry(date: string) {
       });
     return () => {
       cancelled = true;
-      void flush();
+      void flush({ keepalive: true });
     };
   }, [date, flush]);
 
