@@ -83,8 +83,13 @@ export const api = {
 
   listEntries: (from: string, to: string) => request<Entry[]>(`/api/entries?from=${from}&to=${to}`),
 
-  saveEntry: (date: string, changes: EntryChanges) =>
-    request<Entry>(`/api/entries/${date}`, { method: 'PUT', body: JSON.stringify(changes) }),
+  /** `keepalive` laisse partir la requête même si la page est en train de se fermer. */
+  saveEntry: (date: string, changes: EntryChanges, options: { keepalive?: boolean } = {}) =>
+    request<Entry>(`/api/entries/${date}`, {
+      method: 'PUT',
+      body: JSON.stringify(changes),
+      keepalive: options.keepalive ?? false,
+    }),
 
   listSections: () => request<Section[]>('/api/sections'),
 
